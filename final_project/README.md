@@ -182,7 +182,6 @@ app/                   Flask app, queries, loader
 cypher/                constraints, LOAD CSV script, similarity step
 import/                cleaned CSV files that Neo4j loads
 scripts/               API download, Wikimon download, cleaning
-review/                lists from the cleaning step
 notebooks/             query demonstrations
 screenshots/           screenshots of each query
 ```
