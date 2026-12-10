@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% set d = r.d %}
+{% block content %}
+<section class="detail">
+  <div class="detail-pic">{% if d.imageLink %}<img src="{{ d.imageLink }}" alt="" onerror="this.remove()">{% endif %}</div>
+  <div>
+    <h1>{{ d.name }}</h1>
+    {% if d.japaneseName %}<p class="jp">Japanese name: {{ d.japaneseName }}</p>{% endif %}
+    <dl class="facts">
+      <dt>Level</dt><dd>{% for l in r.levels %}{{ l.name }}{% if l.japaneseName %} <small>({{ l.japaneseName }})</small>{% endif %}{% if not loop.last %}, {% endif %}{% else %}–{% endfor %}</dd>
+      <dt>Type</dt><dd>{{ r.types|join(', ') or '–' }}</dd>
+      <dt>Attribute</dt><dd>{{ r.attributes|join(', ') or '–' }}</dd>
+      <dt>Field</dt><dd>{{ r.fields|join(', ') or '–' }}</dd>
+      <dt>First released</dt><dd>{{ d.releaseYear or '–' }}</dd>
+      <dt>Number</dt><dd>#{{ d.number }}{% if d.hasXAntibody %} · X-Antibody{% endif %}</dd>
+    </dl>
+    {% if d.description %}<p class="description">{{ d.description }}</p>{% endif %}
+    <p class="links">
+      <a class="pill" href="{{ url_for('route', start=label) }}">Find a route from here</a>
+      <a class="pill light" href="{{ url_for('similar', name=label, hide='on') }}">More look-alikes</a>
+    </p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Look-alikes</h2>
+  <div class="grid">
+    {% for s in similar %}{{ card(s.digimon, s.percent|int ~ '% match') }}{% else %}<p class="empty">None found ♡</p>{% endfor %}
+  </div>
+</section>
+
+<div class="two-col">
+  {% for title, links in [('Evolves from', r.evolvesFrom), ('Evolves to', r.evolvesTo)] %}
+  <section class="panel">
+    <h2>{{ title }} <span class="pill-count">{{ links|length }}</span></h2>
+    <div class="chips">
+      {% for e in links %}<a class="chip" href="{{ url_for('detail', number=e.number) }}"{% if e.condition %} title="{{ e.condition }}"{% endif %}>{{ e.name }}</a>{% else %}<span class="note">Nothing listed</span>{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="panel">
+  <h2>Skills <span class="pill-count">{{ r.skills|length }}</span></h2>
+  {% if r.skills %}
+  <table>
+    <thead><tr><th>Skill</th><th>Japanese name</th><th>What it does</th></tr></thead>
+    <tbody>{% for s in r.skills %}<tr><td><b>{{ s.name }}</b></td><td>{{ s.japaneseName or '' }}</td><td>{{ s.description or '' }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="note">No skills listed.</p>{% endif %}
+</section>
+{% endblock %}

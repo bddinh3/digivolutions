@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, select, query_box %}
+{% block content %}
+<section class="block" id="hubs">
+  <h2 class="block-title">Hub Digimon</h2>
+  <form class="bar" method="get" action="{{ url_for('connections') }}#hubs">
+    <label>Show top <select name="top">{% for n in [10, 25, 50] %}<option{% if n == form.top %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+    <label>Level {{ select('hub_level', opts.levels, form.hub_level) }}</label>
+    <input type="hidden" name="level" value="{{ form.level }}">
+    <input type="hidden" name="min" value="{{ form.min }}">
+    <input type="hidden" name="max" value="{{ form.max }}">
+    <button>Rank</button>
+  </form>
+
+  <p class="note lead">Score = how many shortest evolution routes between other Digimon pass through this one (betweenness centrality).</p>
+  {% if hubs %}
+    <ol class="rank">
+      {% for r in hubs %}
+        <li>
+          <span class="place">{% if loop.index <= 3 %}★{% endif %}{{ loop.index }}</span>
+          <a class="rank-pic" href="{{ url_for('detail', number=r.digimon.number) }}">{% if r.digimon.image %}<img src="{{ r.digimon.image }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</a>
+          <a class="rank-name" href="{{ url_for('detail', number=r.digimon.number) }}">{{ r.digimon.name }}</a>
+          <span class="rank-level">{{ r.levels|join(' / ') }}</span>
+          <span class="rank-score">{{ '{:,.0f}'.format(r.score) }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="empty">No hubs at that level ♡</p>
+  {% endif %}
+  {{ query_box(hubs_cypher) }}
+</section>
+
+<section class="block" id="options">
+  <h2 class="block-title">Evolution options</h2>
+  <form class="bar" method="get" action="{{ url_for('connections') }}#options">
+    <label>Level {{ select('level', opts.levels, form.level, blank=None) }}</label>
+    <label>At least <input type="number" name="min" value="{{ form.min }}" min="0" max="500"></label>
+    <label>At most <input type="number" name="max" value="{{ form.max }}" min="0" max="500"></label>
+    <input type="hidden" name="top" value="{{ form.top }}">
+    <input type="hidden" name="hub_level" value="{{ form.hub_level }}">
+    <button>Find</button>
+  </form>
+
+  {% if options %}
+    <p class="count">{{ options|length }} {{ form.level }} Digimon can evolve into {{ form.min }}–{{ form.max }} others</p>
+    <div class="grid">
+      {% for r in options %}{{ card(r.digimon, r.options ~ ' options') }}{% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No {{ form.level }} Digimon have {{ form.min }}–{{ form.max }} evolution options ♡</p>
+  {% endif %}
+  {{ query_box(range_cypher) }}
+</section>
+{% endblock %}

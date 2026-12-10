@@ -1,0 +1,27 @@
+{% macro card(d, extra='', small=False) -%}
+<a class="card{% if small %} small{% endif %}" href="{{ url_for('detail', number=d.number) }}">
+  <div class="pic">{% if d.image %}<img src="{{ d.image }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</div>
+  <div class="name">{{ d.name }}</div>
+  {% if extra %}<div class="meta">{{ extra }}</div>{% endif %}
+</a>
+{%- endmacro %}
+
+{% macro select(name, options, current, blank='Any') -%}
+<select name="{{ name }}">
+  {% if blank %}<option value="">{{ blank }}</option>{% endif %}
+  {% for o in options %}<option value="{{ o }}"{% if o == current %} selected{% endif %}>{{ o }}</option>{% endfor %}
+</select>
+{%- endmacro %}
+
+{% macro name_list(names) -%}
+<datalist id="digimon-names">
+  {% for n in names %}<option value="{{ n.label }}"{% if n.hint %} label="{{ n.hint }}"{% endif %}></option>{% endfor %}
+</datalist>
+{%- endmacro %}
+
+{% macro query_box(cypher) -%}
+<details class="query">
+  <summary><em>DigiSecrets</em></summary>
+  <pre>{{ cypher | trim }}</pre>
+</details>
+{%- endmacro %}

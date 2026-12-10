@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, query_box %}
+{% block content %}
+<section class="block" id="years">
+  <h2 class="block-title">Release years</h2>
+  <form class="bar" method="get" action="{{ url_for('stats') }}#years">
+    <label>From <input type="number" name="start" value="{{ form.start }}" min="1990" max="2100"></label>
+    <label>To <input type="number" name="end" value="{{ form.end }}" min="1990" max="2100"></label>
+    <button>Show</button>
+  </form>
+
+  {% if years %}
+    <div class="panel">
+      <h3>Debuts per year</h3>
+      <div class="hbars">
+        {% for r in years %}
+          <div class="hbar-row">
+            <span class="hbar-label">{{ r.year }}</span>
+            <a class="hbar-track" href="#year-{{ r.year }}" title="{{ r.year }}: {{ r.debuts }} Digimon"
+               onclick="document.getElementById('year-{{ r.year }}').open = true">
+              <span class="hbar" style="width: {{ (r.debuts / peak * 100)|round(1) }}%"></span>
+            </a>
+            <span class="hbar-value">{{ r.debuts }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% for r in years %}
+      <details class="year" id="year-{{ r.year }}"{% if loop.first %} open{% endif %}>
+        <summary>{{ r.year }} · {{ r.debuts }} Digimon</summary>
+        <div class="grid compact">{% for d in r.digimon %}{{ card(d, small=True) }}{% endfor %}</div>
+      </details>
+    {% endfor %}
+  {% else %}
+    <p class="empty">No Digimon debuted between {{ form.start }} and {{ form.end }} ♡</p>
+  {% endif %}
+  {{ query_box(years_cypher) }}
+</section>
+
+<section class="block" id="fields">
+  <h2 class="block-title">Fields</h2>
+  <div class="panel">
+    <h3>Digimon per field, split by attribute</h3>
+    <div class="legend">
+      {% for name, color in colors %}<span><i style="background: {{ color }}"></i>{{ name }}</span>{% endfor %}
+    </div>
+    <div class="stack-chart">
+      {% for r in rows %}
+        <div class="stack-row">
+          <span class="stack-label">{{ r.field }}</span>
+          <div class="stack-track">
+            <div class="stack" style="width: {{ (r.segment_sum / widest * 100)|round(1) }}%">
+              {% for s in r.segments %}
+                <span class="seg" style="flex: {{ s.count }}; background: {{ s.color }}" title="{{ r.field }} · {{ s.name }}: {{ s.count }}"></span>
+              {% endfor %}
+            </div>
+          </div>
+          <span class="stack-value">{{ r.total }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="note">A Digimon with two attributes counts once in each, so the colored parts can add up to more than the field's total.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Table</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Digimon</th>{% for name, _ in colors %}<th>{{ name }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for r in rows %}
+          {% set by = {} %}{% for s in r.segments %}{% set _ = by.update({s.name: s.count}) %}{% endfor %}
+          <tr><td>{{ r.field }}</td><td><b>{{ r.total }}</b></td>
+            {% for name, _ in colors %}<td>{{ by.get(name, '–') }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="note">Other = Unknown, No Data, or no attribute listed.</p>
+  </div>
+  {{ query_box(fields_cypher) }}
+</section>
+{% endblock %}

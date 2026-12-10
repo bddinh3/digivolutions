@@ -1,0 +1,14 @@
+# raw downloads (rebuild with scripts/fetch_api.py and scripts/fetch_wikimon.py)
+data/raw/
+__pycache__/
+.ipynb_checkpoints/
+~$*.xlsx
+~$*.docx
+
+# local editor and preview settings
+.claude/
+
+# course files, not part of the project
+Final_Project_Proposal.docx
+FinalProject.pdf
+writing sample.docx

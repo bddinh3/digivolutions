@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerHub</title>
+
+<!-- [CH] -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><style>@media (prefers-color-scheme:dark){text{fill:white}}</style><text x='1' y='47' textLength='62' lengthAdjust='spacingAndGlyphs' font-family='monospace' font-weight='700' font-size='42'>[CH]</text></svg>">
+
+<!-- CareerHub's web interface -->
+<style>
+  :root { --g50: #F3FAF5; --g100: #E2F3E8; --g200: #CDEFD9; --g300: #A9DBBB; --g500: #5BAE7E; --g800: #1F5135;
+          --ink: #2B3640; --muted: #5F6B76; --line: #DCEFE3; --bad-bg: #FDEEEA; --bad-line: #F2C4B8; --bad-ink: #8A2E1B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F7FBF8; color: var(--ink); font: 14px ui-monospace, Consolas, Menlo, monospace; }
+  [hidden] { display: none !important; }
+  svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  a { color: var(--g800); font-weight: 500; }
+  .wrap { padding: 0 clamp(16px, 3vw, 48px); }
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+  main.wrap { padding-block: 22px 48px; }
+  .logo { font-size: 21px; font-weight: 700; color: var(--g800); }
+  .logo sup { margin-left: 2px; font-size: 10px; font-weight: 500; } /* [CH] TM :3 */
+  nav, .row, .chips, .actions, .names { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border: 1px solid var(--g300); border-radius: 999px;
+          background: #fff; color: var(--g800); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .btn:hover { background: var(--g50); }
+  .btn.on { background: var(--g200); border-color: var(--g500); }
+  .btn.small { padding: 4px 12px; font-size: 12px; }
+  .btn.danger { color: var(--bad-ink); border-color: var(--bad-line); }
+  .btn.danger:hover { background: var(--bad-bg); }
+  .btn.delete { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-ink); }
+  h2 { margin: 0; font-size: 18px; }
+  .panel { padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+  .panel h2 { margin-bottom: 12px; }
+  .row { gap: 12px; align-items: flex-end; }
+  .field { flex: 1 1 200px; }
+  label { display: block; margin: 0 0 5px 6px; font-size: 12.5px; color: var(--muted); }
+  input, select, textarea { width: 100%; height: 38px; padding: 0 14px; border: 1px solid var(--g300); border-radius: 999px;
+                            background: #fff; color: var(--ink); font: inherit; font-size: 13px; }
+  textarea { height: 76px; padding: 8px 14px; border-radius: 14px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--g200); border-color: var(--g500); }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--g500); }
+  .check { display: flex; align-items: center; gap: 8px; margin: 0 0 9px 6px; color: var(--ink); }
+  .check-cell { display: flex; align-items: flex-end; }
+  .results-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 22px 0 12px; }
+  .results-head .sort { width: auto; margin-left: auto; }
+  .muted, .place, .posted { font-size: 13px; color: var(--muted); }
+  .place, .posted { font-style: italic; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; align-items: start; }
+  .card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  .card:hover { border-color: var(--g300); }
+  .card h3 { margin: 0; font-size: 15px; }
+  .salary { font-size: 16px; font-weight: 700; color: var(--g800); }
+  .chips { gap: 5px; }
+  .chip { padding: 2px 10px; border: 1px solid var(--g100); border-radius: 999px; background: var(--g50); color: var(--g800); font-size: 12px; }
+  .actions { gap: 6px; margin-top: 4px; }
+  .more { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+  .more p { margin: 0; line-height: 1.5; }
+  .more h4 { margin: 0 0 4px; font-size: 13px; color: var(--g800); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0; padding: 10px 12px;
+            background: var(--g50); border: 1px solid var(--g100); border-radius: 12px; }
+  .facts dt { font-size: 12px; font-style: italic; color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 500; }
+  .facts small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+  .names { margin-top: 14px; }
+  .bars { display: grid; grid-template-columns: minmax(130px, 200px) 1fr 40px; gap: 8px 14px; align-items: center; }
+  .bars button { padding: 3px 0; border: none; background: none; color: var(--g800); font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+  .bars button:hover { text-decoration: underline; }
+  .bar { height: 14px; min-width: 2px; border: 1px solid var(--g300); border-radius: 999px; background: var(--g200); }
+  .bars .count { text-align: right; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .wide { grid-column: 1 / -1; }
+  .req { color: var(--g800); }
+  .empty { padding: 26px; text-align: center; color: var(--muted); background: #fff; border: 1px dashed var(--g300); border-radius: 16px; }
+  dialog { width: min(420px, 94vw); padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink); }
+  dialog::backdrop { background: rgba(31, 81, 53, 0.25); }
+  dialog h3 { margin: 0 0 10px; font-size: 16px; color: var(--g800); }
+  dialog p { margin: 0; line-height: 1.5; }
+  #edit-dialog { width: min(920px, 94vw); }
+  .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: 90vw; padding: 10px 18px;
+            border-radius: 999px; font-size: 13px; font-weight: 500; }
+  #toast.ok { background: var(--g200); color: var(--g800); border: 1px solid var(--g500); }
+  #toast.bad { background: var(--bad-bg); color: var(--bad-ink); border: 1px solid var(--bad-line); }
+</style>
+</head>
+<body>
+
+<!-- icons from Lucide 1.63.0 (https://lucide.dev). Lucide: ISC License, Copyright (c) 2026 Lucide Icons and Contributors.
+      search, plus, and trash-2 come from Feather: MIT License, Copyright (c) 2013-present Cole Bemis -->
+<svg hidden>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <div class="logo">CareerHub<sup>[CH]</sup></div>
+    <nav>
+      <button class="btn on" data-tab="search"><svg><use href="#i-search"/></svg>Search jobs</button>
+      <button class="btn" data-tab="top"><svg><use href="#i-star"/></svg>Top paying</button>
+      <button class="btn" data-tab="companies"><svg><use href="#i-building"/></svg>Companies</button>
+      <button class="btn" data-tab="industries"><svg><use href="#i-layers"/></svg>Industries</button>
+      <button class="btn" data-tab="post"><svg><use href="#i-plus"/></svg>Post a job</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- one search at a time -->
+  <section id="tab-search">
+    <form class="panel row" id="search-form">
+      <div class="field" style="flex: 0 1 220px"><label for="search-by">Search by</label><select id="search-by"></select></div>
+      <div class="row field" id="search-inputs" style="flex: 3 1 360px"></div>
+      <button class="btn on"><svg><use href="#i-search"/></svg>Search</button>
+    </form>
+    <div id="search-results"></div>
+  </section>
+
+  <section id="tab-top" hidden>
+    <div id="top-results"></div>
+  </section>
+
+  <section id="tab-companies" hidden>
+    <div class="panel">
+      <label for="company-filter">Filter companies</label><input id="company-filter" placeholder="Aero">
+      <div class="names" id="company-names"></div>
+    </div>
+    <div id="company-results"></div>
+  </section>
+
+  <section id="tab-industries" hidden>
+    <div class="panel">
+      <h2>Jobs per industry</h2>
+      <div class="bars" id="industry-bars"></div>
+    </div>
+    <div id="industry-results"></div>
+  </section>
+
+  <section id="tab-post" hidden>
+    <form class="panel" id="post-form">
+      <div class="form-grid">
+        <div><label for="p-company">Company <span class="req">*</span></label><input id="p-company" name="company_name" list="company-list" placeholder="Quantum Finance Group"></div>
+        <div><label for="p-industry">Industry <span class="req">*</span></label><select id="p-industry" name="industry"></select></div>
+        <div><label for="p-hq">Headquarters <span class="req">*</span></label><input id="p-hq" name="headquarters" placeholder="New York, USA"></div>
+      </div>
+      <div class="form-grid" id="post-fields" style="margin-top: 14px"></div>
+      <div class="form-actions"><button class="btn on"><svg><use href="#i-plus"/></svg>Post job</button></div>
+    </form>
+  </section>
+
+</main>
+
+<dialog id="delete-dialog">
+  <h3>Delete this job?</h3>
+  <p id="delete-text"></p>
+  <div class="form-actions"><button class="btn" type="button" value="cancel">Cancel</button><button class="btn delete" type="button" value="delete">Delete</button></div>
+</dialog>
+
+<dialog id="edit-dialog">
+  <form id="edit-form">
+    <h3 id="edit-heading"></h3>
+    <div class="form-grid" id="edit-fields"></div>
+    <div class="form-actions"><button class="btn" type="button" id="edit-cancel">Cancel</button><button class="btn on">Save changes</button></div>
+  </form>
+</dialog>
+
+<datalist id="company-list"></datalist>
+<div id="toast" role="status" hidden></div>
+
+<script>
+// DEGREES and LEVELS match app/utils.py, TYPES are the four in the data
+const DEGREES = ["Bachelors", "Masters", "PhD", "Diploma", "Other"];
+const LEVELS = ["Entry Level", "Mid Level", "Senior Level"];
+const TYPES = ["Full-time", "Part-time", "Contract", "Internship"];
+
+const $ = (id) => document.getElementById(id);
+const enc = encodeURIComponent;
+const icon = (name) => `<svg><use href="#i-${name}"/></svg>`;
+const query = (params) => new URLSearchParams(Object.entries(params).filter(([, v]) => v));  // leaves out empty values
+const options = (list, first = "", selected) =>
+  (first && `<option value="">${first}</option>`) + list.map((v) => `<option ${v === selected ? "selected" : ""}>${esc(v)}</option>`).join("");
+const chips = (list) => list.map((v) => `<span class="chip">${esc(v)}</span>`).join("");
+const money = (n) => (n == null ? "" : "$" + Math.round(n).toLocaleString("en-US"));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// escape text before it goes into the page so a job titled "<b>hi</b>" shows as plain text
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+function niceDate(iso) { // "2025-03-01" -> "Mar 1, 2025"
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+let toastTimer;
+function toast(message, ok = true) {
+  const t = $("toast");
+  t.textContent = message;
+  t.className = ok ? "ok" : "bad";
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 4500);
+}
+
+// every request passes through here so API's error message becomes a pop-up
+async function api(path, init = {}) {
+  let res;
+  try {
+    res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...init });
+  } catch {
+    throw new Error("Can't reach the CareerHub API. Is it running?");
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || `Request failed (${res.status})`);
+  return data;
+}
+
+// JOB CARDS
+
+// 4.5 and 4.11 send short job cards and the other searches send full jobs so this reads both
+function cardHtml(job) {
+  const company = job.company_name ?? job.company?.name;
+  const place = job.headquarters ?? job.company?.headquarters;
+  return `
+    <article class="card" data-id="${job.job_id}">
+      <h3>${esc(job.title)}</h3>
+      <div>${esc(company)}</div>
+      ${place ? `<div class="place">${esc(place)}</div>` : ""}
+      <div class="salary">${money(job.average_salary)}</div>
+      <div class="chips">${chips([job.employment_type, job.experience_level].filter(Boolean))}</div>
+      ${job.posting_date ? `<div class="posted">Posted ${niceDate(job.posting_date)}</div>` : ""}
+      <div class="actions">
+        <button class="btn small" data-act="details">Details</button>
+        <button class="btn small" data-act="edit" aria-label="Edit job">${icon("edit")}</button>
+        <button class="btn small danger" data-act="delete" aria-label="Delete job">${icon("trash")}</button>
+      </div>
+      <div class="more" hidden></div>
+    </article>`;
+}
+
+// sorting happens on the jobs API already sent
+const SORTS = {
+  default: ["Default order", null],
+  "salary-high": ["Salary, high to low", (a, b) => (b.average_salary ?? -1) - (a.average_salary ?? -1)],
+  "salary-low": ["Salary, low to high", (a, b) => (a.average_salary ?? Infinity) - (b.average_salary ?? Infinity)],
+  newest: ["Newest posted", (a, b) => (b.posting_date ?? "").localeCompare(a.posting_date ?? "")],
+  oldest: ["Oldest posted", (a, b) => (a.posting_date ?? "9999").localeCompare(b.posting_date ?? "9999")],
+};
+
+// fills a results box and remembers how so it can reload after edit or delete
+async function showJobs(box, load) {
+  box.reload = () => showJobs(box, load);
+  try {
+    Object.assign(box, await load()); // box.jobs and box.heading
+    drawJobs(box);
+  } catch (err) {
+    box.innerHTML = "";
+    toast(err.message, false);
+  }
+}
+
+function drawJobs(box) {
+  const [, compare] = SORTS[box.sort] ?? SORTS.default;
+  const jobs = compare ? [...box.jobs].sort(compare) : box.jobs;
+  const sortMenu = Object.entries(SORTS).map(([key, [label]]) => `<option value="${key}" ${key === box.sort ? "selected" : ""}>${label}</option>`).join("");
+  box.innerHTML = `
+    <div class="results-head">
+      <h2>${jobs.length} ${jobs.length === 1 ? "job" : "jobs"}</h2><span class="muted">${esc(box.heading)}</span>
+      ${jobs.length > 1 ? `<select class="sort" aria-label="Sort jobs">${sortMenu}</select>` : ""}
+    </div>
+    ${jobs.length ? `<div class="grid">${jobs.map(cardHtml).join("")}</div>` : `<div class="empty">No jobs to show.</div>`}`;
+}
+
+function onSortChange(e) {
+  if (!e.target.matches(".sort")) return;
+  e.currentTarget.sort = e.target.value;
+  drawJobs(e.currentTarget);
+}
+
+async function onCardClick(e) {
+  const box = e.currentTarget;
+  const button = e.target.closest("[data-act]");
+  if (!button) return;
+  const act = button.dataset.act;
+  const card = button.closest(".card");
+  const more = card.querySelector(".more");
+  try {
+    if (act === "delete") { // 4.18
+      if (!(await confirmDelete(card.querySelector("h3").textContent))) return;
+      toast((await api(`/jobs/${card.dataset.id}`, { method: "DELETE" })).message);
+      return box.reload();
+    }
+    if (act === "details" && !more.hidden) return (more.hidden = true); // clicking Details again closes it
+    const job = await api(`/jobs/${card.dataset.id}`); // 4.4
+    if (act === "edit") return openEdit(job, box);
+    more.innerHTML = detailsHtml(job);
+    more.hidden = false;
+  } catch (err) {
+    toast(err.message, false);
+  }
+}
+
+function detailsHtml(job) {
+  const section = (title, body) => (body ? `<div><h4>${title}</h4>${body}</div>` : "");
+  const education = job.education && esc(job.education.level) + (job.education.field ? `<small>${esc(job.education.field)}</small>` : "");
+  const facts = [
+    ["Job ID", job.job_id],
+    ["Industry", esc(job.company?.industry)],
+    ["Education", education],
+    ["Experience", job.years_of_experience && `${esc(job.years_of_experience)} years`],
+    ["Remote", job.remote == null ? "" : job.remote ? "Yes" : "No"],
+    ["Closes", niceDate(job.closing_date)],
+  ].filter(([, value]) => value != null && value !== "");
+  return `
+    ${section("Description", job.description && `<p>${esc(job.description)}</p>`)}
+    ${section("Responsibilities", job.responsibilities && `<p>${esc(job.responsibilities)}</p>`)}
+    ${section("Skills", job.skills?.length && `<div class="chips">${chips(job.skills)}</div>`)}
+    <dl class="facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
+    ${section("Benefits", job.benefits?.length && `<div class="chips">${chips(job.benefits)}</div>`)}
+    ${job.job_posting_url ? `<p><a href="${esc(job.job_posting_url)}" target="_blank" rel="noopener">View the original posting</a></p>` : ""}`;
+}
+
+// confirm()-style pop-up: true for Delete, false for Cancel or Esc
+function confirmDelete(title) {
+  const dialog = $("delete-dialog");
+  $("delete-text").textContent = `${title} posting will be permanently removed.`;
+  dialog.showModal();
+  return new Promise((resolve) => {
+    dialog.onclick = (e) => {
+      const choice = e.target.closest("button")?.value;
+      if (choice) { dialog.close(); resolve(choice === "delete"); }
+    };
+    dialog.oncancel = () => resolve(false);
+  });
+}
+
+// JOB FIELDS
+
+function jobFields(prefix, job = {}) {
+  const id = (name) => `${prefix}-${name}`; // unique ids
+  const cell = (name, label, control, wide) => `<div class="${wide ? "wide" : ""}"><label for="${id(name)}">${label}</label>${control}</div>`;
+  const input = (name, placeholder, value, type = "text") =>
+    `<input id="${id(name)}" name="${name}" type="${type}" placeholder="${placeholder}" value="${esc(value ?? "")}" ${type === "number" ? 'min="0"' : ""}>`;
+  const select = (name, list, first, value) => `<select id="${id(name)}" name="${name}">${options(list, first, value)}</select>`;
+  const area = (name, placeholder, value) => `<textarea id="${id(name)}" name="${name}" placeholder="${placeholder}">${esc(value ?? "")}</textarea>`;
+  return [
+    cell("title", 'Title <span class="req">*</span>', input("title", "Data Engineer", job.title)),
+    cell("average_salary", "Average salary", input("average_salary", "98000", job.average_salary, "number")),
+    cell("employment_type", "Employment type", select("employment_type", TYPES, "Choose a type", job.employment_type)),
+    cell("years_of_experience", "Years of experience", input("years_of_experience", "3-5", job.years_of_experience)),
+    cell("degree", "Degree", select("degree", DEGREES, "Choose a degree", job.education?.level)),
+    cell("field", "Field of study", input("field", "Computer Science", job.education?.field)),
+    cell("posting_date", "Posting date", input("posting_date", "", job.posting_date, "date")),
+    cell("closing_date", "Closing date", input("closing_date", "", job.closing_date, "date")),
+    cell("job_posting_url", "Posting URL", input("job_posting_url", "https://example.com/jobs/1", job.job_posting_url)),
+    `<div class="check-cell"><label class="check"><input type="checkbox" name="remote" ${job.remote ? "checked" : ""}> Remote</label></div>`,
+    cell("skills", "Skills, separated by commas", input("skills", "Python, SQL", job.skills?.join(", ")), true),
+    cell("benefits", "Benefits, separated by commas", input("benefits", "Health insurance, Dental insurance", job.benefits?.join(", ")), true),
+    cell("description", "Description", area("description", "Build and maintain data pipelines.", job.description), true),
+    cell("responsibilities", "Responsibilities", area("responsibilities", "Design ETL jobs, monitor data quality.", job.responsibilities), true),
+  ].join("");
+}
+
+// reads either form into job fields API expects
+function readJobFields(form) {
+  const v = Object.fromEntries(new FormData(form));
+  const list = (text) => text.split(",").map((s) => s.trim()).filter(Boolean);
+  const fields = {};
+  for (const key of ["title", "description", "responsibilities", "years_of_experience", "employment_type", "posting_date", "closing_date", "job_posting_url"]) {
+    fields[key] = v[key].trim();
+  }
+  fields.average_salary = v.average_salary === "" ? "" : Number(v.average_salary);
+  fields.remote = "remote" in v;
+  fields.skills = list(v.skills);
+  fields.benefits = list(v.benefits);
+  fields.education = !v.degree ? "" : v.field.trim() ? { level: v.degree, field: v.field.trim() } : { level: v.degree };
+  return fields;
+}
+
+// 4.17: edit form shows every updatable field but only ones that changed get sent
+function openEdit(job, box) {
+  const form = $("edit-form");
+  $("edit-heading").textContent = `Edit job ${job.job_id}`;
+  $("edit-fields").innerHTML = jobFields("e", job);
+  const before = readJobFields(form); // the starting values, read the same way as on save
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const changes = Object.fromEntries(Object.entries(readJobFields(form)).filter(([key, value]) => !same(value, before[key])));
+    if (!Object.keys(changes).length) return $("edit-dialog").close();
+    try {
+      const res = await api(`/jobs/${job.job_id}`, { method: "PATCH", body: JSON.stringify(changes) });
+      $("edit-dialog").close();
+      toast(`${res.message}: ${res.updated_fields.join(", ")}`);
+      box.reload();
+    } catch (err) {
+      toast(err.message, false); // the form stays open so the mistake can be fixed
+    }
+  };
+  $("edit-dialog").showModal();
+}
+$("edit-cancel").onclick = () => $("edit-dialog").close();
+
+// SEARCH JOBS
+
+// each control gets a name for screen readers since "Search by" labels the whole row
+const textInput = (name, label, example, list = "") =>
+  `<div class="field"><input name="${name}" aria-label="${label}" placeholder="${esc(example)}" ${list && `list="${list}"`}></div>`;
+const dateInput = (name, label, value) => `<div class="field"><input type="date" name="${name}" aria-label="${label}" value="${value}"></div>`;
+const choice = (label, list) => `<div class="field"><select name="q" aria-label="${label}">${options(list)}</select></div>`;
+
+let industryNames = [];
+// each search: its inputs and the route it calls
+const SEARCHES = {
+  industry:   { label: "Industry", inputs: () => choice("Industry", industryNames), url: (f) => `/industries/${enc(f.q)}/jobs` }, // 4.5
+  salary:     { label: "Salary range", inputs: () => textInput("min", "Minimum salary", "Min, like 60000") + textInput("max", "Maximum salary", "Max, like 80000"),
+                url: (f) => `/jobs/salary?${query({ min_salary: f.min, max_salary: f.max })}` }, // 4.6
+  posted:     { label: "Posted between", inputs: () => dateInput("start", "Start date", "2025-03-01") + dateInput("end", "End date", "2025-03-31"),
+                url: (f) => `/jobs/posted?${query({ start_date: f.start, end_date: f.end })}` }, // 4.7
+  location:   { label: "Location", inputs: () => textInput("q", "Location", "New York, USA"), url: (f) => `/jobs/location/${enc(f.q)}` }, // 4.8
+  skills:     { label: "Skills", inputs: () => textInput("q", "Skills", "Python, SQL"), // 4.9, 4.10
+                url: (f) => (f.q.includes(",") ? `/jobs/skills?${query({ skills: f.q })}` : `/jobs/skill?${query({ skill_name: f.q })}`) },
+  company:    { label: "Company", inputs: () => textInput("q", "Company", "Quantum Finance Group", "company-list"),
+                url: (f) => `/companies/${enc(f.q)}/jobs` }, // 4.11
+  degree:     { label: "Degree", inputs: () => choice("Degree", DEGREES), url: (f) => `/jobs/degree/${enc(f.q)}` }, // 4.15
+  experience: { label: "Experience level", inputs: () => choice("Experience level", LEVELS),
+                url: (f) => `/jobs/experience?${query({ experience_level: f.q })}` }, // 4.16
+};
+
+const searchBy = $("search-by");
+const searchBox = $("search-results");
+searchBy.innerHTML = Object.entries(SEARCHES).map(([key, s]) => `<option value="${key}">${s.label}</option>`).join("");
+searchBy.onchange = () => ($("search-inputs").innerHTML = SEARCHES[searchBy.value].inputs());
+
+$("search-form").onsubmit = (e) => {
+  e.preventDefault();
+  const search = SEARCHES[searchBy.value];
+  const f = Object.fromEntries([...new FormData(e.target)].map(([key, value]) => [key, value.trim()]));
+  // path routes would 404 on an empty value so catch it here first
+  if ("q" in f && !f.q) return toast(`${search.label} can't be empty`, false);
+  showJobs(searchBox, async () => {
+    const data = await api(search.url(f));
+    const shown = data.industry ?? data.company ?? Object.values(f).map((v) => v || "any").join(" to ");
+    return { jobs: data.jobs, heading: `${search.label}: ${shown}` };
+  });
+};
+
+// TOP PAYING
+
+const topBox = $("top-results");
+const showTop = () => showJobs(topBox, async () => ({ jobs: (await api("/jobs/top-salaries")).jobs, heading: "highest average salaries" })); // 4.13
+
+// COMPANIES
+
+const companyBox = $("company-results");
+let companyNames = [];
+
+async function loadCompanies() { // 4.14
+  companyNames = (await api("/companies/hiring")).companies;
+  $("company-list").innerHTML = companyNames.map((n) => `<option value="${esc(n)}">`).join("");
+  drawCompanies();
+}
+
+function drawCompanies() {
+  const filter = $("company-filter").value.trim().toLowerCase();
+  const shown = companyNames.filter((n) => n.toLowerCase().includes(filter));
+  $("company-names").innerHTML = shown.map((n) => `<button class="btn small" data-name="${esc(n)}">${esc(n)}</button>`).join("")
+    || `<span class="muted">No companies match.</span>`;
+}
+
+$("company-filter").oninput = drawCompanies;
+$("company-names").onclick = (e) => {
+  const name = e.target.closest("[data-name]")?.dataset.name;
+  if (name) showJobs(companyBox, async () => ({ jobs: (await api(`/companies/${enc(name)}/jobs`)).jobs, heading: `at ${name}` })); // 4.11
+};
+
+// INDUSTRIES
+
+const industryBox = $("industry-results");
+
+async function loadIndustries() { // 4.12
+  const counts = (await api("/industries/job-counts")).industries;
+  industryNames = counts.map((c) => c.industry).sort();
+  const most = Math.max(1, ...counts.map((c) => c.job_count));
+  $("industry-bars").innerHTML = counts.map((c) => `
+    <button data-name="${esc(c.industry)}">${esc(c.industry)}</button>
+    <div class="bar" style="width: ${(100 * c.job_count) / most}%"></div>
+    <span class="muted count">${String(c.job_count).padStart(2, "0")}</span>`).join(""); // force two digit display
+}
+
+$("industry-bars").onclick = (e) => {
+  const name = e.target.closest("[data-name]")?.dataset.name;
+  if (name) showJobs(industryBox, async () => ({ jobs: (await api(`/industries/${enc(name)}/jobs`)).jobs, heading: `in ${name}` })); // 4.5
+};
+
+// POST JOB
+
+$("post-fields").innerHTML = jobFields("p");
+
+// 4.3: sends same body as README example, leaving out fields left blank
+$("post-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(e.target));
+  const body = { company: { name: v.company_name, industry: v.industry, headquarters: v.headquarters } };
+  for (const [key, value] of Object.entries(readJobFields(e.target))) {
+    if (value !== "" && !same(value, [])) body[key] = value;
+  }
+  try {
+    toast(`Job ${(await api("/create/jobPost", { method: "POST", body: JSON.stringify(body) })).job_id} posted`);
+    e.target.reset();
+  } catch (err) {
+    toast(err.message, false);
+  }
+};
+
+// TABS AND START
+
+const tabs = document.querySelectorAll("nav [data-tab]");
+tabs.forEach((tab) => (tab.onclick = () => {
+  tabs.forEach((t) => t.classList.toggle("on", t === tab));
+  document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== "tab-" + tab.dataset.tab));
+  history.replaceState(null, "", "#" + tab.dataset.tab); // address remembers tab
+  // reload every time bc posts, edits, and deletes change them
+  if (tab.dataset.tab === "top") showTop();
+  if (tab.dataset.tab === "companies") loadCompanies().catch((err) => toast(err.message, false));
+  if (tab.dataset.tab === "industries") loadIndustries().catch((err) => toast(err.message, false));
+}));
+
+[searchBox, topBox, companyBox, industryBox].forEach((box) => {
+  box.onclick = onCardClick;
+  box.onchange = onSortChange;
+});
+
+(async () => {
+  try {
+    await Promise.all([loadIndustries(), loadCompanies()]);
+    $("p-industry").innerHTML = options(industryNames, "Choose an industry");
+  } catch (err) {
+    toast(err.message, false);
+  }
+  searchBy.onchange();
+  document.querySelector(`nav [data-tab="${location.hash.slice(1)}"]`)?.click(); // opens tab named in address
+})();
+</script>
+</body>
+</html>

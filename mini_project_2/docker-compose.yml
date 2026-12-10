@@ -1,0 +1,27 @@
+services:
+  # MongoDB server: holds the careerhub database
+  mongodb:
+    image: mongo:8.0.32
+    ports:
+      - "27017:27017" # published so the database can be inspected from the host (mongosh, Compass)
+    volumes:
+      - mongo-data:/data/db # keeps the database between restarts
+      - ./json:/data/import:ro # the JSON files from transform.py, read by mongoimport
+
+  # Flask API: the official Python image, with dependencies installed each time the container starts
+  app:
+    image: python:3.12.15-slim
+    working_dir: /app
+    volumes:
+      - .:/app # the project folder, so the container runs the current code
+    command: sh -c "pip install --no-cache-dir --root-user-action=ignore -r requirements.txt && python run.py"
+    environment:
+      MONGO_HOST: mongodb # reach MongoDB by its service name since localhost would mean this container itself
+      MONGO_PORT: "27017"
+    ports:
+      - "5001:5000" # the API is at http://localhost:5001 (port 5000 is often taken by AirPlay on macOS)
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo-data:

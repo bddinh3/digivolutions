@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, name_list %}
+{% block content %}
+<h2 class="block-title">Look-alikes</h2>
+<form class="bar" method="get">
+  <label>Digimon <input name="name" value="{{ form.name }}" list="digimon-names" placeholder="Agumon" autocomplete="off"></label>
+  <label class="check"><input type="checkbox" name="hide"{% if form.hide %} checked{% endif %}> Hide other versions</label>
+  <button>Find look-alikes</button>
+</form>
+{{ name_list(names) }}
+
+{% if message %}<p class="empty">{{ message }}</p>{% endif %}
+{% if chosen %}
+  <div class="similar">
+    <div class="chosen">{{ card(chosen, 'chosen') }}</div>
+    <div class="matches">
+      {% for r in results %}
+        <div class="match">
+          {{ card(r.digimon, r.percent|int ~ '% match') }}
+          <div class="shared"><b>Shares:</b> {{ r.shared[:6]|join(', ') }}{% if r.shared|length > 6 %} +{{ r.shared|length - 6 }} more{% endif %}</div>
+        </div>
+      {% else %}
+        <p class="empty">No look-alikes found ♡</p>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="note">Match = traits they share ÷ all the different traits they have between them (skills, types, attributes, fields and levels).</p>
+{% endif %}
+{% endblock %}

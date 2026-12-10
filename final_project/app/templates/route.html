@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, name_list %}
+{% block content %}
+<form class="bar" method="get">
+  <label>From <input name="start" value="{{ form.start }}" list="digimon-names" placeholder="Punimon" autocomplete="off"></label>
+  <label>To <input name="end" value="{{ form.end }}" list="digimon-names" placeholder="Omnimon" autocomplete="off"></label>
+  <label>Max steps
+    <select name="steps">{% for n in [3, 5, 8, 10, 12, 15] %}<option{% if n == form.steps %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+  </label>
+  <label class="check"><input type="checkbox" name="strict"{% if form.strict %} checked{% endif %}> One level up at a time</label>
+  <button>Find route</button>
+</form>
+{{ name_list(names) }}
+
+{% if message %}<p class="empty">{{ message }}</p>{% endif %}
+{% if result %}
+  <p class="count">{{ result.steps|length - 1 }} step{% if result.steps|length > 2 %}s{% endif %}</p>
+  <div class="route">
+    {% for s in result.steps %}
+      {% if not loop.first %}
+        {% set cond = result.conditions[loop.index0 - 1] %}
+        <div class="arrow"><span>➜</span>{% if cond %}<small>{{ cond }}</small>{% endif %}</div>
+      {% endif %}
+      {{ card(s, s.level|join(' / ')) }}
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

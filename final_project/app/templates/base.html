@@ -1,0 +1,25 @@
+{% from "_macros.html" import query_box %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digivolutions: Baby to Mega</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="title" href="{{ url_for('search') }}"><span class="spark">✦</span> Digivolutions: Baby to Mega <span class="spark small">✧</span></a>
+    <nav class="tabs">
+      {% for endpoint, label in tabs %}
+        <a class="tab tab-{{ loop.index }}{% if active == endpoint %} on{% endif %}" href="{{ url_for(endpoint) }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {% if error %}<p class="empty">{{ error }}</p>{% endif %}
+    {% block content %}{% endblock %}
+    {% if cypher is defined %}{{ query_box(cypher) }}{% endif %}
+  </main>
+</body>
+</html>

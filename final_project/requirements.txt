@@ -1,0 +1,7 @@
+# Everything, including the data scripts and the notebook.
+# The Docker app only needs requirements-app.txt.
+-r requirements-app.txt
+requests
+pandas
+openpyxl
+jupyter

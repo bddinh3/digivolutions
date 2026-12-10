@@ -1,0 +1,1437 @@
+number,name
+1,Reptile
+2,Mythical Beast
+3,Angel
+4,Amphibian
+5,Giant Bird
+6,Slime
+8,Mythical Beast
+11,Cyborg
+14,Fallen Angel
+15,Mammal
+16,Reptile
+16,Beast
+17,Mutation
+18,Flame
+19,Cyborg
+20,Cyborg
+21,Puppet
+22,Mollusk
+24,Lesser
+25,Dinosaur
+26,Space Alien
+27,Insectivorous Plant
+27,Plant
+28,Aquatic
+28,Aquatic Mammal
+29,Ice-Snow
+30,Slime
+31,Aquatic
+32,Undead
+32,Skeleton
+33,Beast
+34,Dinosaur
+35,Insect
+36,Lesser
+37,Cyborg
+38,Angel
+38,Archangel
+39,Ancient Crustacean
+40,Insect
+41,Ghost
+42,Slime
+43,Beast Man
+44,Giant Bird
+45,Ancient Fish
+46,Dragon Man
+47,Aquatic Beast Man
+48,Dinosaur
+49,Composite
+50,Evil Dragon
+51,Perfect
+52,Beast
+53,Aquatic
+54,Puppet
+55,Small Devil
+56,Puppet
+57,Insect
+58,Shellfish
+59,Crustacean
+60,Beast Man
+61,Ancient Beast
+62,Fairy
+63,Aquatic Beast Man
+64,Machine
+65,Aquatic
+66,Cyborg
+66,Dark Dragon
+67,Cyborg
+68,Cyborg
+69,Cyborg
+70,Beast Man
+71,Lesser
+72,Rare Beast
+73,Ankylosaur
+74,Invade
+75,Machine
+76,Mollusk
+77,Insect
+78,Oni
+79,Amphibian
+80,Lesser
+81,Plant
+82,Mutation
+82,Mutant
+83,Holy Beast
+84,Bulb
+84,Lesser
+85,Insect
+86,Lesser
+87,Amphibian
+88,Reptile
+89,Ceratopsian
+90,Dinosaur
+91,Beast
+92,Mythical Beast
+92,Composite
+93,Mythical Dragon
+94,Aquatic Mammal
+94,Aquatic
+95,Seed
+96,Marine Beast
+97,Slime
+98,Mammal
+99,Fairy
+100,Slime
+101,Chick
+102,Slime
+103,Lesser
+104,Mutation
+105,Undead
+105,Cyborg
+106,Aquatic Mammal
+107,Ancient Beast
+108,Mutant
+108,Mutation
+109,Crustacean
+110,Mollusk
+110,Aquatic
+111,Mammal
+112,Amphibian
+113,Mollusk
+114,Machine
+114,Mine
+115,Aquatic Mammal
+115,Amphibian
+116,Insect
+117,Marine Beast
+118,Beast Man
+119,Ore
+119,Mineral
+120,Insect
+121,Archangel
+122,Archangel
+123,Holy Dragon
+124,Marine Beast
+125,Plant
+126,Larva
+127,Insect
+128,Fallen Angel
+129,Holy Dragon
+130,Giant Bird
+131,Plant
+132,Species Unknown
+133,Demon Man
+134,Insect
+135,Ancient
+136,Holy Beast
+137,Mutation
+137,Mutant
+138,Machine
+139,Plant
+140,Flame
+141,Cyborg
+142,Plesiosaur
+143,Flame
+144,Lesser
+146,Composite
+147,Machine
+148,Puppet
+149,Machine
+150,Cyborg
+151,Evil Dragon
+152,Flame
+153,Bird
+153,Plant
+154,Demon Lord
+155,Mutation
+156,Species Unknown
+157,Insect
+158,Larva
+160,Ghost
+161,Flame Dragon
+162,Plant
+163,Insect
+164,Oni
+165,Bird Man
+165,Giant Bird
+166,Fairy
+167,Dinosaur
+168,Cyborg
+169,Cyborg
+170,Composite
+171,Beast Man
+172,Amphibian
+173,Smoke
+173,Slime
+174,Mollusk
+175,Bird
+176,Cyborg
+176,Machine
+177,Undead
+178,Plant
+179,Demon Man
+180,Beast
+181,Lesser
+182,Seed
+183,Holy Knight
+184,Aquatic Beast Man
+185,Demon Dragon
+186,Beast Man
+187,Undead
+188,Undead
+189,Insect
+190,Oni
+191,Ghost
+192,Cyborg
+193,Machine
+194,Mutation
+195,Plant
+196,Puppet
+197,Mutation
+197,Mutant
+198,Mammal
+199,Undead
+200,Demon Beast
+200,Undead
+201,Ankylosaur
+202,Warrior
+202,Dragon Man
+203,Puppet
+204,Aquatic
+205,Beast Man
+206,Demon Man
+207,Plant
+208,Insect
+209,Reptile
+209,Dinosaur
+210,Slime
+211,Demon Man
+212,Plant
+213,Giant Bird
+214,Bird
+215,Flame
+216,Small Devil
+217,Angel
+218,Demon Man
+219,Puppet
+219,Plant
+220,Mutation
+220,Mutant
+221,Plesiosaur
+222,Mammal
+223,Reptile
+224,Puppet
+225,Bulb
+225,Lesser
+226,Plant
+226,Insectivorous Plant
+227,Mutation
+228,Fairy
+229,Giant Bird
+230,Insect
+231,Oni
+232,Mythical Beast
+233,Mutation
+234,Mollusk
+235,Cyborg
+236,Oni
+237,Holy Dragon
+238,Mineral
+238,Rock
+240,Mutation
+241,Mythical Beast
+242,Machine
+243,Beast
+244,Machine
+245,Aquatic Beast Man
+246,Beast Man
+247,Insect
+248,Holy Beast
+249,Ice-Snow
+250,Fallen Angel
+251,Ice-Snow
+252,Mutation
+252,Mutant
+253,Ore
+254,Ancient
+255,Rare Beast
+256,Plant
+257,Crustacean
+258,Puppet
+259,Ancient Bird
+259,Plant
+260,Warrior
+261,Insect
+262,Machine
+263,Reptile
+264,Dinosaur
+265,Holy Beast
+266,Ankylosaur
+267,Giant Bird
+268,Reptile
+269,Demon Beast
+271,Mammal
+272,Holy Beast
+273,Demon Man
+274,Demon Lord
+275,Mammal
+276,Demon Beast
+277,Dragon Man
+278,Mammal
+279,Invade
+280,Mammal
+281,Insect
+282,Reptile
+287,Cherub
+288,Cherub
+289,Baby Dragon
+290,Slime
+291,Lesser
+292,Species Unknown
+293,Mythical Beast
+294,Slime
+295,Cyborg
+295,Giant Bird
+296,Demon Lord
+297,Demon Lord
+298,Aquatic Beast Man
+299,Insect
+300,Mutation
+301,Puppet
+302,Cyborg
+303,Mammal
+304,Cyborg
+305,Dragon Man
+306,Mutation
+307,Reptile
+308,Beast Man
+309,Demon Beast
+310,Demon Man
+311,Slime
+312,Beast
+313,Beast
+314,Beast
+315,Holy Knight
+316,Cyborg
+317,Mutation
+318,Aquatic
+319,Mythical Dragon
+320,Aquatic Beast Man
+321,Cyborg
+322,Larva
+323,Wicked God
+324,Ancient Beast
+325,Insect
+326,Holy Beast
+327,Puppet
+328,Beast
+329,Amphibian
+330,Bird
+331,Dragon Man
+332,Puppet
+333,Machine
+334,Demon Man
+335,Stegosaur
+336,Insect
+337,Aquatic
+338,Mutation
+339,Bird
+341,Beast
+342,Bird
+343,Mammal
+344,Puppet
+345,Slime
+346,Species Unknown
+347,Ocean Dragon
+348,Amphibian
+349,Small Dragon
+350,Warrior
+351,Beast Man
+352,Cyborg
+353,Beast Man
+354,Beast Man
+355,Demon Man
+356,Larva
+357,Holy Beast
+358,Mythical Dragon
+359,Demon Man
+360,Slime
+361,Holy Bird
+362,Machine
+363,Holy Beast
+363,Mammal
+364,Demon Man
+365,Mutation
+366,Ghost
+366,Mutation
+367,Small Bird
+368,Beast
+369,Mutation
+370,Pterosaur
+371,Fairy
+372,Fairy
+373,Slime
+374,Holy Dragon
+375,Holy Knight
+376,Mythical Dragon
+377,Mammal
+378,Cyborg
+379,Mythical Beast
+380,Insect
+381,Aquatic
+382,Insect
+383,Demon Man
+384,Seraph
+385,Demon Beast
+386,Insect
+387,Mutation
+387,Angel
+388,Mammal
+389,Mutation
+390,Beast Man
+391,Beast
+393,Mammal
+394,Mythical Dragon
+395,Insect
+396,Dinosaur
+397,Lesser
+398,Mythical Beast
+399,Bird
+400,Cyborg
+401,Beast
+403,Ancient Dragon
+404,Ancient Dragon
+405,Ancient Dragon Man
+406,Species Unknown
+407,Mutation
+408,Mammal
+409,Demon Man
+410,Species Unknown
+411,Insect
+412,Species Unknown
+414,Holy Beast
+415,God Man
+416,Bewitching Beast
+417,Bewitching Beast
+418,Bewitching Beast
+419,Bewitching Beast
+420,Species Unknown
+421,Demon Lord
+422,Demon Lord
+423,Beast Man
+424,Demon Dragon
+425,Cyborg
+426,Cyborg
+427,Machine
+428,Holy Beast
+429,Demon Beast
+430,Dark Knight
+431,Unknown
+431,Species Unknown
+431,Holy Beast
+432,Beast
+432,Demon Beast
+433,Demon Man
+434,Holy Knight
+435,Holy Knight
+436,Angel
+437,Holy Dragon
+438,Holy Beast
+439,Cyborg
+440,Cyborg
+441,Evil Dragon
+442,Fallen Angel
+443,Holy Beast
+444,Small Dragon
+445,Ophan
+446,Holy Beast
+447,Dragon Man
+448,Demon Man
+449,Demon Man
+450,Beast Man
+452,Mythical Dragon
+453,Holy Beast
+454,Holy Beast
+455,Lesser
+456,Bewitching Beast
+457,Wicked God
+458,Slime
+459,Mutation
+460,Small Devil
+461,Slime
+462,Lesser
+463,Cyborg
+464,Slime
+465,Beast Man
+466,Machine
+467,God Man
+468,God Man
+469,Holy Beast
+470,Holy Beast
+471,Holy Bird
+472,Lesser
+473,Cyborg
+474,Beast Man
+475,Demon Dragon
+476,Demon Dragon
+477,Reptile
+478,Demon Beast
+479,Baby Dragon
+479,Slime
+480,Ancient Dragon Man
+481,Ancient Holy Knight
+481,Ancient Dragon Man
+482,Small Devil
+483,Holy Beast
+485,Cyborg
+486,Slime
+487,Slime
+488,Holy Beast
+489,God Man
+490,Bewitching Beast
+491,Bewitching Beast
+492,Beast
+493,Demon Man
+494,Demon Man
+495,Ancient Insect
+496,Ancient Beast
+497,Ancient Dragon
+498,Ancient Bird Man
+499,Ancient Beast
+500,Ancient Aquatic Beast Man
+501,Ancient Mythical Beast
+502,Ancient Plant
+503,Ancient Mineral
+503,Ancient Ore
+504,Ancient Mutation
+505,Cyborg
+506,Cyborg
+507,Beast Man
+508,Beast
+509,Unknown
+510,Warrior
+511,Puppet
+512,Mollusk
+513,Seraph
+513,Fallen Angel
+515,Machine
+516,Cyborg
+517,Beast
+518,Mutation
+519,Cyborg
+520,Demon Man
+521,Food
+522,Food
+524,Aquatic
+525,Demon Beast
+525,Mutation
+525,Synthetic Beast
+526,Cyborg
+527,Card
+528,Card
+529,Card
+530,Card
+531,Card
+532,Card
+533,Card
+534,Card
+535,Beast Man
+536,Machine
+537,Small Angel
+538,Cyborg
+538,Hybrid
+539,Angel
+540,Unknown
+540,Cyborg
+541,Dragon Man
+542,Dominion
+542,Angel
+543,Dark Knight
+544,Demon Man
+545,Holy Knight
+546,Food
+547,Fairy
+548,Demon Beast
+549,Demon Man
+550,Demon Man
+551,Cyborg
+552,Demon Lord
+553,Machine
+554,Holy Knight
+555,Warrior
+556,Demon Lord
+557,Demon God
+559,Cyborg
+560,God Man
+561,Mutation
+562,Mutation
+563,Beast
+564,Magic Warrior
+565,Demon Lord
+566,Navigation
+567,Beast
+568,Fallen Angel
+568,Artificial Fallen Angel
+569,Ancient Bird
+571,Power
+571,Angel
+572,Unknown
+573,Insect
+574,Demon Man
+574,Beast Man
+575,Machine
+576,God Man
+577,Giant Bird
+578,Food
+579,Machine
+580,Machine
+581,Machine
+582,Machine
+583,Machine
+584,Machine
+585,Machine
+586,Machine
+587,Machine
+588,Holy Knight
+589,Machine
+590,Giant Bird
+591,Demon Dragon
+592,Demon Man
+593,Warrior
+594,Mythical Beast
+595,Lesser
+596,Parasite
+597,Plant
+598,Fallen Angel
+599,Cyborg
+600,Small Angel
+601,Unknown
+601,Cyborg
+602,Machine
+603,Warrior
+604,Cyborg
+605,Fairy
+607,Insect
+608,Amphibian
+609,Mutation
+610,Bird Man
+611,Cyborg
+612,Mineral
+613,Warrior
+614,Machine
+615,Oni
+616,Beast
+618,Mythical Beast
+619,Mutation
+620,God Beast
+621,Cyborg
+622,Insect
+623,Cyborg
+624,Cyborg
+625,Dragon Warrior
+626,Cyborg
+627,Slime
+628,Machine
+630,Beast
+631,Reptile
+632,Mutation
+633,Bewitching Beast
+634,Dinosaur
+635,Dinosaur
+636,Holy Knight
+637,Holy Knight
+637,No Data
+638,Ancient Crustacean
+639,Bewitching Beast
+640,Demon Lord
+641,Aquatic
+642,Cyborg
+643,Demon Beast
+644,Undead
+645,Undead
+646,Undead
+647,Unanalyzable
+647,Undead
+647,Species Unknown
+648,Demon Lord
+649,Dinosaur
+650,Ancient Beast
+651,Demon Beast
+652,Slime
+653,Lesser
+654,Beast Dragon
+655,Beast Dragon
+656,Beast Dragon
+657,Beast
+658,Holy Knight
+659,Holy Knight
+660,Cyborg
+661,Slime
+662,Insect
+663,Beast
+664,Dragon Man
+665,Crustacean
+666,Beast Man
+667,Demon Lord
+668,Fairy
+669,Demon God
+670,Holy Knight
+671,Mutation
+672,Ancient Beast
+673,Aquatic
+674,Warrior
+675,Aquatic
+676,Cyborg
+677,Evil Dragon
+678,Cyborg
+679,Cyborg
+680,Cyborg
+681,Aquatic
+682,Cyborg
+683,Ankylosaur
+684,Holy Beast
+685,Insect
+686,Holy Knight
+687,Puppet
+688,Amphibian
+689,Beast Dragon
+690,Plant
+691,Undead
+692,Mutation
+693,Holy Beast
+694,Cyborg
+695,Puppet
+696,Plant
+697,Ceratopsian
+698,Ocean Dragon
+699,Holy Knight
+700,Holy Knight
+701,Cyborg
+702,Space Alien
+703,Dragon Man
+704,Cyborg
+705,Beast Man
+706,Beast Man
+707,Plesiosaur
+708,Mammal
+709,Pterosaur
+710,Slime
+711,Larva
+712,Cyborg
+713,Mammal
+714,Fairy
+715,Beast
+716,Aquatic
+717,Crustacean
+718,Undead
+719,Bird Man
+720,Beast
+721,Mammal
+722,Mollusk
+723,Cyborg
+724,Beast Dragon
+725,Holy Dragon
+726,Marine Beast
+727,Ore
+728,Warrior
+729,Insect
+730,Dinosaur
+731,Demon Dragon
+732,Demon Dragon
+733,Beast Dragon
+734,Holy Dragon
+735,Machine
+736,Insect
+737,Lesser
+738,Demon Man
+739,Demon Lord
+740,Demon Lord
+740,Demon God
+741,Reptile
+742,Machine
+744,Mutation
+745,Cyborg
+746,Mutation
+747,Demon Beast
+748,Puppet
+749,Mutation
+750,Machine
+752,Beast Man
+753,Demon Lord
+754,Dragon Man
+755,Machine
+755,Insect
+756,Slime
+757,Unique
+758,Virtue
+759,Cyborg
+760,Holy Knight
+761,Cyborg
+761,Dark Dragon
+762,Ancient Bird
+763,Undead
+764,Bird
+765,Lesser
+766,Holy Beast
+767,Holy Beast
+768,Machine
+769,Undead
+770,God Man
+771,Insect
+772,God Man
+773,Machine
+774,God Man
+775,Spirit
+776,Holy Knight
+777,Dinosaur
+778,Tropical Fish
+779,Machine
+780,Lesser
+781,Holy Beast
+782,Insect
+783,Unique
+784,Holy Bird
+785,Dragon
+786,Bewitching Bird
+787,Chick
+788,Slime
+789,Chick
+790,Holy Beast
+791,Demon Beast
+792,Cyborg
+793,Demon Beast
+795,Insect
+796,Insect
+797,Holy Beast
+798,Lesser
+799,Dinosaur
+799,Reptile
+800,Dinosaur
+801,Dinosaur
+801,Reptile
+802,Mutation
+803,Mutation
+804,Dinosaur
+804,Unbalanced
+805,Machine
+806,Mythical Beast
+807,Cyborg
+808,Fairy
+809,Dinosaur
+810,Stegosaur
+811,Giant Bird
+812,Puppet
+813,Beast
+814,Plant
+815,Dinosaur
+816,Lesser
+817,Cyborg
+820,Dinosaur
+821,Bird
+822,Beast
+823,Mutation
+824,Bird
+825,Beast
+826,Beast
+827,Fairy
+828,Cyborg
+829,Small Dragon
+830,Beast Knight
+831,Beast Knight
+832,Dinosaur
+833,Plant
+834,Mutation
+835,Machine
+836,Machine
+837,Lesser
+838,Bewitching Bird
+839,Puppet
+839,Toy
+840,Dinosaur
+841,Puppet
+842,Puppet
+843,Bird
+844,Mollusk
+844,Mutation
+845,Unknown
+846,Puppet
+847,Cyborg
+848,Cyborg
+849,Cyborg
+850,Puppet
+852,Demon Man
+853,Light Dragon
+854,Light Dragon
+855,Light Dragon
+856,Cyborg
+857,Dinosaur
+858,Unknown
+858,Machine
+859,Unknown
+860,Mutation
+861,Mutation
+862,Cyborg
+863,Puppet
+864,Puppet
+865,Puppet
+866,Holy Beast
+867,Plant
+868,Dinosaur
+869,God Man
+870,Baby Dragon
+872,Machine Dragon
+872,Undead
+873,Mutation
+874,Cyborg
+875,Mutation
+876,Dark Knight
+880,Dragon
+881,Dragon
+882,Beast
+883,Demon Man
+884,Mutation
+885,God Man
+886,Cyborg
+887,Holy Beast
+888,Plant
+889,Beast Knight
+890,Light Dragon
+891,Dragon
+892,Holy Knight
+893,Holy Knight
+894,Holy Knight
+895,Holy Knight
+897,Beast
+898,Beast Man
+899,Beast Man
+900,Fairy
+901,Mammal
+902,Lesser
+903,Ophan
+904,Avatar
+905,Dragon Man
+906,Lesser
+907,Cyborg
+908,Dragon Man
+909,Sky Dragon
+910,Cyborg
+911,Slime
+912,Puppet
+913,Fairy
+914,Devil Dragon
+915,Earth Dragon
+916,Holy Knight
+917,Cyborg
+918,Demon Man
+919,Demon Lord
+920,Machine
+924,Demon Lord
+926,Mineral
+927,Slime
+928,Bird Man
+929,God Man
+930,Unique
+932,Slime
+933,Mine
+934,Fairy
+935,Alien
+935,Cyborg
+936,Mutation
+937,Dark Knight
+938,Demon Beast
+939,Enhancement
+940,Cyborg
+941,Musical Instrument
+942,Enhancement
+943,Beast
+945,Reptile
+947,Undead
+950,Undead
+951,Machine
+952,Machine
+953,Dark Knight
+954,Insect
+955,Cyborg
+956,Enhancement
+957,Braun
+958,Braun
+961,Holy Knight
+962,Beast
+963,Undead
+964,Enhancement
+966,Weapon
+967,Bird
+967,Machine
+968,Major
+971,Demon Man
+972,Undead
+973,Beast
+973,Puppet
+974,Fairy
+975,Minor
+979,Braun
+981,Enhancement
+982,Food
+983,Small Dragon
+984,Small Dragon
+985,Small Dragon
+987,Enhancement
+989,Enhancement
+990,Composite
+991,Composite
+992,Composite
+993,Composite
+995,Composite
+997,Composite
+998,Enhancement
+999,Enhancement
+1000,Enhancement
+1001,Undead
+1003,Enhancement
+1006,Dinosaur
+1007,Dinosaur
+1008,Dinosaur
+1011,Invade
+1012,Chick
+1014,Unknown
+1015,Aquatic Mammal
+1019,Weapon
+1020,Dragon
+1021,Machine
+1022,Mutation
+1025,Puppet
+1026,Cyborg
+1027,Composite
+1028,Marine Man
+1029,Puppet
+1035,Machine
+1036,Composite
+1039,Cyborg
+1040,Dragon Man
+1043,Dragon Man
+1045,Mutation
+1046,Cyborg
+1048,Mutation
+1050,Composite
+1051,Composite
+1052,Enhancement
+1053,Enhancement
+1054,God Man
+1056,Enhancement
+1057,Undead
+1061,Fallen Angel
+1062,Marine Beast
+1063,Weapon
+1064,Dragon Man
+1065,Bird
+1067,Aquatic Beast Man
+1069,Aquatic Beast Man
+1070,Puppet
+1071,Fairy
+1072,Mutation
+1073,God Man
+1074,God Man
+1075,Beast
+1084,Beast Man
+1085,Demon Man
+1086,Cyborg
+1087,Mutation
+1090,Fairy
+1092,Cyborg
+1093,Demon Man
+1094,Monk
+1096,Species Unknown
+1098,Tathāgata
+1099,Super Major
+1101,Small Dragon
+1102,Composite
+1103,Composite
+1104,Pterosaur
+1108,Composite
+1109,Composite
+1110,Enhancement
+1111,Machine Dragon
+1112,Unknown
+1113,Oni
+1114,Oni
+1115,Beast Man
+1117,Warrior
+1118,Unique
+1119,Insect
+1120,Species Unknown
+1122,Dark Knight
+1123,Small Dragon
+1124,LCD
+1126,Reptile Man
+1127,Enhancement
+1127,God Man
+1129,Oni
+1131,Mutation
+1132,Dragon
+1133,Dragon
+1135,Holy Knight
+1136,Fairy
+1137,Composite
+1151,Plant
+1152,Mammal
+1153,Species Unknown
+1154,Puppet
+1155,Puppet
+1156,Small Dragon
+1157,Demon Man
+1158,God Man
+1159,God Man
+1160,God Man
+1161,God Man
+1162,Dragon Man
+1163,God Man
+1164,Demon Man
+1165,Demon Man
+1165,Demon Beast
+1166,God Man
+1167,God Man
+1168,Dragon Man
+1169,God Man
+1170,God Man
+1171,Cyborg
+1172,God Man
+1173,Puppet
+1174,Puppet
+1175,God Man
+1176,God Man
+1177,God Man
+1178,God Man
+1179,Mineral
+1180,Fairy
+1181,Mutation
+1182,Insect
+1183,Dinosaur
+1185,Dragon Man
+1186,Machine
+1187,Holy Knight
+1188,God Man
+1189,God Man
+1190,God Man
+1191,Angel
+1192,Unknown
+1192,Species Unknown
+1195,Unknown
+1195,Species Unknown
+1196,Holy Knight
+1197,Holy Knight
+1198,Earth Dragon
+1199,Rock Dragon
+1200,Machine
+1201,Cyborg
+1202,Beast Knight
+1203,Weapon
+1204,Holy Sword
+1205,Rock Dragon
+1206,Rock Dragon
+1207,Armor
+1208,Beast Man
+1209,Holy Knight
+1210,Species Unknown
+1210,Fallen Angel
+1212,Demon Man
+1213,Weapon
+1214,Weapon
+1215,Unknown
+1215,Fallen Angel
+1216,Ophan
+1217,Weapon
+1218,Weapon
+1219,Puppet
+1220,Puppet
+1221,Galaxy
+1222,Insect
+1223,Demon Man
+1224,Small Dragon
+1225,Armor
+1227,Armor
+1228,Holy Knight
+1229,Dragon Man
+1230,Species Unknown
+1231,Dragon
+1232,Beast Man
+1233,Holy Knight
+1234,God Man
+1235,Holy Knight
+1236,Dragon
+1237,Holy Knight
+1238,Beast Man
+1239,Beast
+1240,Armor
+1241,Dinosaur
+1242,Slime
+1243,Lesser
+1244,Fairy
+1245,Unique
+1246,Armor
+1247,Beast Man
+1248,God Man
+1249,Mammal
+1250,Holy Knight
+1251,Armor
+1252,Reptile
+1253,Archangel
+1254,Demon Lord
+1255,Demon Lord
+1256,Cherub
+1257,Cherub
+1258,Cyborg
+1259,Dark Knight
+1260,Dinosaur
+1261,Demon Lord
+1262,Holy Knight
+1263,Holy Knight
+1264,Demon Lord
+1265,Demon Lord
+1266,Beast
+1267,Demon Lord
+1268,Fallen Angel
+1269,Flame
+1270,Cyborg
+1271,Sky Dragon
+1272,Puppet
+1273,Puppet
+1274,Mollusk
+1275,Ophan
+1276,Fallen Angel
+1277,Avatar
+1278,Dragon Man
+1279,Oni
+1280,Beast
+1281,Undead
+1282,Demon Man
+1283,Mammal
+1284,Holy Knight
+1285,Beast Man
+1286,Bewitching Beast
+1287,Cyborg
+1288,Holy Beast
+1289,Magic Knight
+1290,Holy Beast
+1291,Small Devil
+1292,Bird Dragon
+1293,Machine Dragon
+1294,Machine Dragon
+1295,Holy Knight
+1296,Cyborg
+1297,Plant
+1298,Species Unknown
+1299,Fallen Angel
+1300,Species Unknown
+1302,Unknown
+1302,Species Unknown
+1303,Mutation
+1304,Mutation
+1305,Mutation
+1306,Mutation
+1307,Beast
+1308,Holy Beast
+1309,Lesser
+1310,Beast Man
+1311,Dragon Man
+1312,Cyborg
+1313,Slime
+1314,Fallen Angel
+1315,Plant
+1316,Unknown
+1316,Species Unknown
+1317,Unknown
+1318,Unknown
+1319,Insect
+1320,Demon Dragon
+1321,Demon Dragon
+1322,Unknown
+1322,Species Unknown
+1324,Cyborg
+1326,Demon Beast
+1327,Composite
+1328,Cyborg
+1329,Mutation
+1330,God Beast
+1331,Insect
+1332,Puppet
+1333,Unknown
+1335,Demon Dragon
+1336,Holy Mechanical Warrior
+1337,Reptile
+1338,Aquatic
+1339,Plant
+1340,Beast Man
+1341,Dinosaur
+1342,Aquatic
+1343,Plant
+1344,Beast Man
+1346,Cyborg
+1347,Aquatic
+1348,Beast
+1350,Mollusk
+1351,Ghost
+1352,Ore
+1353,Crustacean
+1354,Machine
+1355,Puppet
+1356,God Man
+1357,Species Unknown
+1358,Beast Man
+1359,Plant
+1360,Beast
+1361,Dragon Man
+1362,Demon Beast
+1363,Fairy
+1364,Lesser
+1365,Sky Dragon
+1366,Insect
+1367,Slime
+1368,Aquatic
+1369,Giant Bird
+1370,Machine
+1371,Dragon Man
+1372,Ceratopsian
+1373,Beast
+1374,Warrior
+1375,Slime
+1376,Beast Man
+1377,Bird Man
+1378,Mollusk
+1379,Aquatic Beast Man
+1380,Ancient Fairy
+1381,Bird Man
+1382,Ceratopsian
+1383,Plant
+1384,Food
+1385,Slime
+1386,Lesser
+1387,Slime
+1388,Undead
+1389,Insect
+1390,Machine
+1391,Demon Man
+1392,Ore
+1393,Dragon Man
+1394,Lesser
+1395,Lesser
+1396,Plant
+1397,Mollusk
+1398,Dragon Man
+1399,Insect
+1400,Beast
+1401,Cyborg
+1402,Dragon Man
+1403,Demon Man
+1404,Mutation
+1405,Plant
+1405,Food
+1406,Beast Knight
+1407,Cyborg
+1408,Cyborg
+1409,Mutation
+1411,Undead
+1412,Insectivorous Plant
+1414,Holy Bird
+1414,Aquatic
+1415,Oni
+1416,Bird
+1416,Aquatic
+1417,Beast Dragon
+1419,Unique
+1420,Mutation
+1421,Evil Dragon
+1422,Puppet
+1423,Light Dragon
+1424,Fairy
+1425,Dinosaur
+1426,Demon Beast
+1427,Cyborg
+1428,God Beast
+1429,Aquatic
+1430,Principality
+1430,Angel
+1431,Ancient Fairy
+1432,Lesser
+1433,Cyborg
+1434,Machine
+1435,Fairy
+1436,Mutation
+1437,Demon Beast
+1438,Demon Beast
+1439,Slime
+1440,Demon Beast
+1441,Demon Beast
+1442,Angel
+1443,Demon Beast
+1444,God Man
+1445,Mineral
+1446,Bird Dragon
+1447,Fairy
+1448,Puppet
+1449,Demon Beast
+1450,Cyborg
+1451,Puppet
+1452,Puppet
+1453,God Man
+1454,Small Bird
+1455,Bird Dragon
+1456,God Man
+1457,Slime
+1458,Magic Knight
+1458,Bird Dragon
+1459,Puppet
+1460,Bird Dragon
+1461,Mollusk
+1461,Aquatic
+1462,Holy Dragon
+1463,Ice-Snow
+1464,Cyborg
+1464,Insectivorous Plant
+1465,Cyborg
+1465,Insectivorous Plant
+1466,Evil Dragon
+1467,Cyborg
+1468,God Man
+1469,Dragon Man
+1470,Cyborg
+1471,Cyborg
+1472,Ice-Snow
+1473,Holy Beast
+1474,Reptile
+1475,Dinosaur
+1476,Reptile
+1477,God Man
+1478,Mineral
+1479,Cyborg
+1479,Demon Dragon
+1481,Mollusk
+1481,Aquatic
+1482,Dragon Man
+1483,Mineral
+1484,Demon Dragon
+1485,Mineral
+1486,Cyborg
+1486,Insectivorous Plant
+1487,Ghost
+1488,Cyborg

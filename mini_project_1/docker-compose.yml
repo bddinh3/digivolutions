@@ -1,0 +1,21 @@
+services:
+  # Redis server: stores the profiles and bot data, and passes messages between users
+  redis:
+    image: redis:8.10.2
+    volumes:
+      - redis-data:/data # keeps profiles and channel history between restarts
+    healthcheck: # lets the chatbot wait until Redis is actually ready
+      test: ["CMD", "redis-cli", "ping"]
+      start_period: 10s
+      start_interval: 1s # check every second while starting up...
+      interval: 10m # ...then rarely, so pings don't clutter redis-cli monitor
+
+  # Python client: one chatbot per `docker compose run --rm chatbot`
+  chatbot:
+    build: .
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  redis-data:

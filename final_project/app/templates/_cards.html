@@ -1,0 +1,2 @@
+{% from "_macros.html" import card %}
+{% for r in results %}{{ card(r.digimon, (r.levels + r.attributes)|join(' · ')) }}{% endfor %}
